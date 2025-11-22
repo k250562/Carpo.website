@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog-Carpo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: black;
+            color: #00abd5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        h2.section-title {
+            font-size: 2.5rem;
+            color: #00ADB5;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        p.section-intro {
+            color: #bbb;
+            font-size: 1.05rem;
+            text-align: center;
+            margin-bottom: 50px;
+            line-height: 1.5;
+        }
+
+        /* --- Blog Posts --- */
+        .posts {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .post {
+            display: flex;
+            flex-direction: column;
+            background: lightcyan;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .post:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .post img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .post-content {
+            padding: 20px;
+        }
+
+        .post-content h3 {
+            font-size: 1.4rem;
+            color: #00ADB5;
+            margin-bottom: 10px;
+        }
+
+        .post-content .meta {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .post-content p {
+            font-size: 1rem;
+            color: #bbb;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .post-content .read-more {
+            text-decoration: none;
+            color: #fff;
+            background: teal;
+            padding: 9px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+
+        .post-content .read-more:hover {
+            background: #005cb8;
+        }
+
+        @media (min-width: 768px) {
+            .post {
+                flex-direction: row;
+            }
+
+            .post img {
+                width: 20%;
+                border-radius: 0;
+            }
+
+            .post-content {
+                width: 60%;
+                padding: 25px 30px;
+            }
+        }
+
+        /* --- Reviews Section --- */
+        .reviews-section {
+            padding: 60px 0;
+            background: lightcyan;
+            border-radius: 12px;
+        }
+
+        .reviews-section h2 {
+            font-size: 2rem;
+            color: #00ADB5;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .reviews-section p {
+            text-align: center;
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 50px;
+        }
+
+        .review-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .review-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1000px) {
+            .review-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .review {
+            background: #fff;
+            padding: 20px 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .review:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: #00ADB5;
+        }
+
+        .rating {
+            color: #f5b700;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* --- Add Comment Section --- */
+        .add-comment {
+            max-width: 700px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .add-comment h3 {
+            font-size: 1.5rem;
+            color: #00ADB5;
+            margin-bottom: 20px;
+        }
+
+        .add-comment form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .add-comment input,
+        .add-comment textarea {
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            resize: none;
+        }
+
+        .add-comment input:focus,
+        .add-comment textarea:focus {
+            border-color: #00ADB5;
+            outline: none;
+        }
+
+        .add-comment button {
+            width: 150px;
+            padding: 10px 20px;
+            border: none;
+            background: #00ADB5;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .add-comment button:hover {
+            background: #005cb8;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2 class="section-title">Blog & Insights</h2>
+        <p class="section-intro">Stay updated with our latest articles, news, and stories from the community.</p>
+
+        <!-- Blog Posts -->
+        <div class="posts">
+            <div class="post">
+                <img src="C:\Users\anaiy\OneDrive\Desktop\My assignments\Carpo website\carpo_website_blog\IMAGE 1.jpeg"
+                    alt="Carpool Benefits">
+                <div class="post-content">
+                    <h3>Why Carpooling Makes Every Ride Better</h3>
+                    <div class="meta">June 10, 2025 · 5 min read</div>
+                    <p>Carpooling is changing the way we commute — saving time, reducing emissions, and building
+                        connections.</p>
+                    <a href="https://www.quora.com/Why-is-it-a-good-idea-to-carpool-to-work?top_ans=187370906"
+                        class="read-more" target="_blank">Read Full Article</a>
+                </div>
+            </div>
+
+            <div class="post">
+                <img src="C:\Users\anaiy\OneDrive\Desktop\My assignments\Carpo website\carpo_website_blog\WhatsApp Image 2025-11-14 at 14.53.26.jpeg"
+                    alt="Carpool Safety">
+                <div class="post-content">
+                    <h3>How We Keep Carpooling Safe & Reliable</h3>
+                    <div class="meta">May 22, 2025 · 4 min read</div>
+                    <p>Learn how verified drivers, live tracking, and reviews make your journey stress-free and secure.
+                    </p>
+                    <a href="https://tribune.com.pk/story/1813208/girls-gotta-ride-safe-carpool-service-women-women"
+                        class="read-more" target="_blank">Read Full Article</a>
+                </div>
+            </div>
+
+            <div class="post">
+                <img src="C:\Users\anaiy\OneDrive\Desktop\My assignments\Carpo website\carpo_website_blog\saving-money-is-essential-personal-finance-save-money-background-wallpaper_215372-1748.avif"
+                    alt="Cost Savings Carpool">
+                <div class="post-content">
+                    <h3>Save Money Every Week by Carpooling</h3>
+                    <div class="meta">April 15, 2025 · 5 min read</div>
+                    <p>Sharing rides not only helps the environment but also reduces your weekly commuting expenses
+                        significantly.</p>
+                    <a href="https://www.quora.com/How-can-I-minimize-transportation-costs-by-carpooling-or-ridesharing-with-others"
+                        class="read-more" target="_blank">Read Full Article</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Reviews Section -->
+    <section class="reviews-section">
+        <h2>What Our Users Say</h2>
+        <p>Feedback from our carpool community.</p>
+
+        <div class="review-container">
+            <div class="review">
+                <div class="review-header">
+                    <div class="reviewer-name">Sarah K.</div>
+                    <div class="rating">⭐️⭐️⭐️⭐️⭐️</div>
+                </div>
+                <div class="review-text">
+                    “A life-changing experience! My daily commute costs dropped by half.”
+                </div>
+            </div>
+
+            <div class="review">
+                <div class="review-header">
+                    <div class="reviewer-name">Omar H.</div>
+                    <div class="rating">⭐️⭐️⭐️⭐️☆</div>
+                </div>
+                <div class="review-text">
+                    “I love how transparent the rating system is — I feel completely safe.”
+                </div>
+            </div>
+
+            <div class="review">
+                <div class="review-header">
+                    <div class="reviewer-name">Ali R.</div>
+                    <div class="rating">⭐️⭐️⭐️⭐️⭐️</div>
+                </div>
+                <div class="review-text">
+                    “It feels good knowing my rides are helping the planet.”
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Comment Section -->
+    <section class="add-comment">
+        <h3>Leave a Comment</h3>
+        <form id="commentForm">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="comment" placeholder="Your Comment" rows="5" required></textarea>
+            <button type="submit">Post Comment</button>
+        </form>
+    </section>
+    </div>
+
+    <script>
+        const form = document.getElementById('commentForm');
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Thank you for your comment!');
+            form.reset();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog-Carpo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            cursor: none !important;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, black, teal);
+            color: #00abd5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .navbar {
+            background: lightcyan;
+            padding: 12px 0;
+            box-shadow: 0 2px 8px rgba(0, 128, 128, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        /* MAIN CONTAINER */
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 50px;
+        }
+
+        /* LOGO + TEXT */
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 0px;
+        }
+
+        .logo {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: 0 0 10px teal;
+            margin-left: 0px;
+        }
+
+        .nav-left h2 {
+            font-family: "Poppins", sans-serif;
+            color: teal;
+            font-size: 28px;
+            margin-left: 10px;
+        }
+
+        /* NAV LINKS */
+        .nav-right {
+            display: flex;
+            gap: 60px;
+        }
+
+        .nav-link {
+            font-family: "Poppins", sans-serif;
+            color: teal;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: lightslategray;
+        }
+
+        .cursor,
+        .cursor2 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s ease;
+            z-index: 2000;
+        }
+
+        .cursor {
+            width: 8px;
+            height: 8px;
+            background: white;
+        }
+
+        .cursor2 {
+            width: 40px;
+            height: 40px;
+            border: 2px solid silver;
+            opacity: 0.5;
+            transition: transform 0.15s ease;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: black;
+        }
+
+        #preloader-text {
+            display: flex;
+            gap: 5px;
+            font-size: 36px;
+            font-weight: 900;
+            margin-top: 20px;
+        }
+
+        #preloader-text span {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        h2.section-title {
+            font-size: 2.5rem;
+            color: #00ADB5;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        p.section-intro {
+            color: #bbb;
+            font-size: 1.05rem;
+            text-align: center;
+            margin-bottom: 50px;
+            line-height: 1.5;
+        }
+
+        /* Blog Posts */
+        .posts {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .post {
+            display: flex;
+            flex-direction: column;
+            background: lightcyan;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .post:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .post img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .post-content {
+            padding: 20px;
+        }
+
+        .post-content h3 {
+            font-size: 1.4rem;
+            color: #00ADB5;
+            margin-bottom: 10px;
+        }
+
+        .post-content .meta {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .post-content p {
+            font-size: 1rem;
+            color: #bbb;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .post-content .read-more {
+            text-decoration: none;
+            color: #fff;
+            background: teal;
+            padding: 9px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+
+        .post-content .read-more:hover {
+            background: #005cb8;
+        }
+
+        @media (min-width: 768px) {
+            .post {
+                flex-direction: row;
+            }
+
+            .post img {
+                width: 20%;
+                border-radius: 0;
+            }
+
+            .post-content {
+                width: 60%;
+                padding: 25px 30px;
+            }
+        }
+
+        /*Reviews Section*/
+        .reviews-section {
+            padding: 60px 0;
+            background: lightcyan;
+            border-radius: 12px;
+        }
+
+        .reviews-section h2 {
+            font-size: 2rem;
+            color: #00ADB5;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .reviews-section p {
+            text-align: center;
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 50px;
+        }
+
+        .review-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .review-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1000px) {
+            .review-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .review {
+            background: #fff;
+            padding: 20px 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .review:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: #00ADB5;
+        }
+
+        .rating {
+            color: #f5b700;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* Add Comment Section */
+        .add-comment {
+            max-width: 700px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .add-comment h3 {
+            font-size: 1.5rem;
+            color: #00ADB5;
+            margin-bottom: 20px;
+        }
+
+        .add-comment form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .add-comment input,
+        .add-comment textarea {
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            resize: none;
+        }
+
+        .add-comment input:focus,
+        .add-comment textarea:focus {
+            border-color: #00ADB5;
+            outline: none;
+        }
+
+        .add-comment button {
+            width: 150px;
+            padding: 10px 20px;
+            border: none;
+            background: #00ADB5;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .add-comment button:hover {
+            background: #005cb8;
+            transform: translateY(-2px);
+        }
+
+        /* footer */
+        footer {
+            background-color: lightcyan;
+            color: teal;
+            font-family: Arial, sans-serif;
+            width: 100%;
+            padding: 20px 40px;
+            box-sizing: border-box;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .footer-right a {
+            color: #1da1f2;
+            text-decoration: none;
+        }
+
+        .footer-right a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-left p {
+            line-height: 1.2;
+            margin: 0;
+        }
+
+        .social-icons a {
+            color: teal;
+            margin-left: 15px;
+            font-size: 20px;
+            transition: transform 0.3s, color 0.3s;
+            margin-right: 20px;
+        }
+
+        .social-icons a:nth-child(1):hover {
+            color: #3b5998;
+        }
+
+        .social-icons a:nth-child(2):hover {
+            color: #1da1f2;
+        }
+
+        .social-icons a:nth-child(3):hover {
+            color: #c13584;
+        }
+
+        .social-icons a:nth-child(4):hover {
+            color: #0077b5;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 600px) {
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .social-icons {
+                margin-top: 10px;
+            }
+
+            .social-icons a {
+                margin: 0 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <img id="knob-preloader" src="car_wheel.png" width="200" height="200">
+        <div id="preloader-text">
+            <span>C</span>
+            <span>A</span>
+            <span>R</span>
+            <span>P</span>
+            <span>O</span>
+        </div>
+    </div>
+    <div id="main-content">
+        <!-- Header -->
+
+        <header class="navbar">
+            <div class="nav-container">
+                <div class="nav-left">
+                    <a href="../index.html">
+                        <img src="logo.jpg" class="logo">
+                    </a>
+                    <h2>Carpo</h2>
+                </div>
+
+                <!-- Navbar -->
+                <nav class="nav-right">
+                    <a href="../index.html" class="nav-link">Home</a>
+                    <a href="../carpo_website_about_us/about.html" class="nav-link">About Us</a>
+                    <a href="../carpo_website_services/services.html" class="nav-link">Services</a>
+                    <a href="../carpo_website_blog/blog.html" class="nav-link">Blog</a>
+                    <a href="../carpo_website_contact/contact.html" class="nav-link">Contact</a>
+                </nav>
+
+            </div>
+        </header>
+        <div class="container">
+            <h2 class="section-title">Blog & Insights</h2>
+            <p class="section-intro">Stay updated with our latest articles, news, and stories from the community.</p>
+            <div class="cursor"></div>
+            <div class="cursor2"></div>
+
+
+            <!-- Blog Posts -->
+            <div class="posts">
+                <div class="post">
+                    <img src="time.jpeg" alt="Carpool Benefits">
+                    <div class="post-content">
+                        <h3>Why Carpooling Makes Every Ride Better</h3>
+                        <div class="meta">June 10, 2025 · 5 min read</div>
+                        <p>Carpooling is changing the way we commute — saving time, reducing emissions, and building
+                            connections.</p>
+                        <a href="https://www.quora.com/Why-is-it-a-good-idea-to-carpool-to-work?top_ans=187370906"
+                            class="read-more" target="_blank">Read Full Article</a>
+                    </div>
+                </div>
+
+                <div class="post">
+                    <img src="people.jpeg" alt="Carpool Safety">
+                    <div class="post-content">
+                        <h3>How We Keep Carpooling Safe & Reliable</h3>
+                        <div class="meta">May 22, 2025 · 4 min read</div>
+                        <p>Learn how verified drivers, live tracking, and reviews make your journey stress-free and
+                            secure.
+                        </p>
+                        <a href="https://tribune.com.pk/story/1813208/girls-gotta-ride-safe-carpool-service-women-women"
+                            class="read-more" target="_blank">Read Full Article</a>
+                    </div>
+                </div>
+
+                <div class="post">
+                    <img src="money.avif" alt="Cost Savings Carpool">
+                    <div class="post-content">
+                        <h3>Save Money Every Week by Carpooling</h3>
+                        <div class="meta">April 15, 2025 · 5 min read</div>
+                        <p>Sharing rides not only helps the environment but also reduces your weekly commuting expenses
+                            significantly.</p>
+                        <a href="https://www.quora.com/How-can-I-minimize-transportation-costs-by-carpooling-or-ridesharing-with-others"
+                            class="read-more" target="_blank">Read Full Article</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Reviews Section -->
+        <section class="reviews-section">
+            <h2>What Our Users Say</h2>
+            <p>Feedback from our carpool community.</p>
+
+            <div class="review-container">
+                <div class="review">
+                    <div class="review-header">
+                        <div class="reviewer-name">Sarah K.</div>
+                        <div class="rating">⭐️⭐️⭐️⭐️⭐️</div>
+                    </div>
+                    <div class="review-text">
+                        “A life-changing experience! My daily commute costs dropped by half.”
+                    </div>
+                </div>
+
+                <div class="review">
+                    <div class="review-header">
+                        <div class="reviewer-name">Omar H.</div>
+                        <div class="rating">⭐️⭐️⭐️⭐️☆</div>
+                    </div>
+                    <div class="review-text">
+                        “I love how transparent the rating system is — I feel completely safe.”
+                    </div>
+                </div>
+
+                <div class="review">
+                    <div class="review-header">
+                        <div class="reviewer-name">Ali R.</div>
+                        <div class="rating">⭐️⭐️⭐️⭐️⭐️</div>
+                    </div>
+                    <div class="review-text">
+                        “It feels good knowing my rides are helping the planet.”
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Comment Section -->
+        <section class="add-comment">
+            <h3>Leave a Comment</h3>
+            <form id="commentForm">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="comment" placeholder="Your Comment" rows="5" required></textarea>
+                <button type="submit">Post Comment</button>
+            </form>
+        </section>
+        <!-- Footer -->
+        <footer>
+            <div class="footer-container">
+                <div class="footer-left">
+                    <p>Email: <a href="mailto:info@carpo.com">info@carpo.com</a></p>
+                    <p>Phone: +1 234 567 890</p>
+                </div>
+
+                <div class="footer-right">
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const form = document.getElementById('commentForm');
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Thank you for your comment!');
+            form.reset();
+        });
+    </script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+        // cursor.js
+        gsap.registerPlugin(ScrollTrigger);
+
+        const cursor = document.querySelector(".cursor");
+        const cursor2 = document.querySelector(".cursor2");
+
+        // Cursor movement
+        document.addEventListener("mousemove", (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+            gsap.to(cursor2, { x: e.clientX, y: e.clientY, duration: 0.25 });
+        });
+
+        // Cursor hover grow effect
+        document.querySelectorAll("a, button").forEach(el => {
+            el.addEventListener("mouseenter", () => {
+                gsap.to(cursor2, { scale: 1.8, opacity: 0.3 });
+            });
+            el.addEventListener("mouseleave", () => {
+                gsap.to(cursor2, { scale: 1, opacity: 0.5 });
+            });
+        });
+
+        // Counter Animation
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    element.textContent = target + (element.textContent.includes('%') ? '%' : '+');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+        window.addEventListener("load", () => {
+            const letters = document.querySelectorAll("#preloader-text span");
+
+            letters.forEach((letter, i) => {
+                gsap.to(letter, {
+                    opacity: 1,
+                    y: -10,
+                    duration: 0.6,
+                    delay: i * 0.1,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: "power1.inOut"
+                });
+            });
+        });
+
+        // Wheel rotation
+        gsap.to("#knob-preloader", {
+            rotation: 360,
+            duration: 2,
+            repeat: -1,
+            ease: "linear"
+        });
+
+        // Fade out preloader & show main content
+        gsap.to("#preloader", {
+            opacity: 0,
+            duration: 1,
+            delay: 3,
+            onComplete: () => {
+                document.getElementById("preloader").style.display = "none";
+                document.getElementById("main-content").style.display = "block";
+                document.body.style.overflow = "auto";
+            }
+        });
+    </script>
+</body>
+
+</html>

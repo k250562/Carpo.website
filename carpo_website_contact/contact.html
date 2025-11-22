@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us-Carpo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap');
+
+        * {
+            cursor: none !important;
+        }
+
+        .form-map-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        /* form box */
+        #formContainer {
+            width: 55%;
+        }
+
+        /* map box */
+        .map-box {
+            width: 45%;
+            background: lightcyan;
+            padding: 20px;
+            border-radius: 15px;
+            border: 3px solid teal;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 350px;
+            border-radius: 12px;
+            border: 0;
+        }
+
+        /* Root colors */
+        :root {
+            --bg-gradient-start: black;
+            --bg-gradient-end: teal;
+            --card-bg: lightcyan;
+            --card-text: teal;
+            --placeholder-color: darkcyan;
+            --btn-bg: teal;
+            --btn-text: white;
+            --icon-text: white;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, black, teal);
+            color: teal;
+            padding-top: 90px;
+        }
+
+        .navbar {
+            background: lightcyan;
+            padding: 12px 0;
+            box-shadow: 0 2px 8px rgba(0, 128, 128, 0.4);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 900;
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+        }
+
+
+        /* LOGO + TEXT */
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 0px;
+        }
+
+        .logo {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: 0 0 10px teal;
+            margin-left: 0px;
+        }
+
+        .nav-left h2 {
+            font-family: "Poppins", sans-serif;
+            color: teal;
+            font-size: 28px;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+
+        /* NAV LINKS */
+        .nav-right {
+            display: flex;
+            gap: 60px;
+        }
+
+        .nav-link {
+            font-family: "Poppins", sans-serif;
+            color: teal;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: lightslategray;
+        }
+
+        .cursor,
+        .cursor2 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s ease;
+            z-index: 2000;
+        }
+
+        .cursor {
+            width: 8px;
+            height: 8px;
+            background: white;
+        }
+
+        .cursor2 {
+            width: 40px;
+            height: 40px;
+            border: 2px solid silver;
+            opacity: 0.5;
+            transition: transform 0.15s ease;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: black;
+            z-index: 9999;
+        }
+
+        #preloader-text {
+            display: flex;
+            gap: 5px;
+            font-size: 36px;
+            font-weight: 600;
+            margin-top: 20px;
+            font-family: poppins, sans-serif;
+        }
+
+        #preloader-text span {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 6rem 1rem;
+            color: #00ADB5;
+        }
+
+        .header h1 {
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: lightcyan;
+        }
+
+        /* Cards */
+        .card-custom {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid var(--card-bg);
+            color: var(--card-text);
+            transition: transform 0.3s, border-color 0.3s;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .card-custom:hover {
+            transform: scale(1.05);
+            border-color: #9333ea;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            width: 80px;
+            height: 80px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            color: var(--icon-text);
+        }
+
+        .email-icon {
+            background: linear-gradient(135deg, #9333ea, #7c3aed);
+        }
+
+        .phone-icon {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        }
+
+        .office-icon {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+        }
+
+        /* contact Form */
+        .section-box {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid var(--card-bg);
+            color: var(--card-text);
+            margin-bottom: 2rem;
+            width: 55%;
+        }
+
+        .section-box h3 {
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Form Fields */
+        .contact-form input,
+        .contact-form textarea {
+            background: var(--card-bg);
+            color: var(--card-text);
+            border: 1px solid var(--card-text);
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: var(--placeholder-color);
+            opacity: 1;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+        }
+
+        /* Success message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 25px;
+        }
+
+
+        .success-message.show {
+            display: block;
+        }
+
+        footer {
+            background-color: lightcyan;
+            color: teal;
+            font-family: Arial, sans-serif;
+            width: 100%;
+            padding: 20px 40px;
+            box-sizing: border-box;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .footer-right a {
+            color: #1da1f2;
+            text-decoration: none;
+        }
+
+        .footer-right a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-left p {
+            line-height: 1.2;
+            margin: 0;
+        }
+
+        .social-icons a {
+            color: teal;
+            margin-left: 15px;
+            font-size: 20px;
+            transition: transform 0.3s, color 0.3s;
+            margin-right: 20px;
+        }
+
+        .social-icons a:nth-child(1):hover {
+            color: #3b5998;
+        }
+
+        .social-icons a:nth-child(2):hover {
+            color: #1da1f2;
+        }
+
+        .social-icons a:nth-child(3):hover {
+            color: #c13584;
+        }
+
+        .social-icons a:nth-child(4):hover {
+            color: #0077b5;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 600px) {
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .social-icons {
+                margin-top: 10px;
+            }
+
+            .social-icons a {
+                margin: 0 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor"></div>
+    <div class="cursor2"></div>
+
+    <div id="preloader">
+        <img id="knob-preloader" src="car_wheel.png" width="200" height="200">
+        <div id="preloader-text">
+            <span>C</span>
+            <span>A</span>
+            <span>R</span>
+            <span>P</span>
+            <span>O</span>
+        </div>
+    </div>
+    <div id="main-content">
+        <!-- Header -->
+
+        <header class="navbar">
+            <div class="nav-container">
+                <div class="nav-left">
+                    <a href="../index.html">
+                        <img src="logo.jpg" class="logo">
+                    </a>
+                    <h2>Carpo</h2>
+                </div>
+
+                <!-- Navbar -->
+                <nav class="nav-right">
+                    <a href="../index.html" class="nav-link">Home</a>
+                    <a href="../carpo_website_about_us/about.html" class="nav-link">About Us</a>
+                    <a href="../carpo_website_services/services.html" class="nav-link">Services</a>
+                    <a href="../carpo_website_blog/blog.html" class="nav-link">Blog</a>
+                    <a href="../carpo_website_contact/contact.html" class="nav-link">Contact</a>
+                </nav>
+
+            </div>
+        </header>
+
+        <header class="header">
+            <h1>Let's Create Progress Together</h1>
+            <p>"Share rides, save money, and reduce your carbon footprint – the smart way to carpool."</p>
+        </header>
+
+        <div class="container py-5">
+
+            <!-- Contact Cards -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card-custom">
+                        <div class="card-icon email-icon"><i class="bi bi-envelope-fill"></i></div>
+                        <h3>Email</h3>
+                        <p>info@carpo.com</p>
+                        <p>support@carpo.com</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-custom">
+                        <div class="card-icon phone-icon"><i class="bi bi-telephone-fill"></i></div>
+                        <h3>Phone</h3>
+                        <p>+1 (555) 123-4567</p>
+                        <p>+1 (555) 987-6543</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-custom">
+                        <div class="card-icon office-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                        <h3>Office</h3>
+                        <p>123 Tech Street</p>
+                        <p>San Francisco, CA 94105</p>
+                        <p>United States</p>
+                    </div>
+                </div>
+            </div>
+
+            <!--Contact Form -->
+            <div class="form-map-wrapper container py-5">
+                <div id="formContainer" class="section-box contact-form">
+                    <h3 class="mb-4">Send us a Message</h3>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" id="name" placeholder="Your Name *">
+                        </div>
+                        <div class="col-md-6">
+                            <input type="email" class="form-control" id="email" placeholder="Email Address *">
+                        </div>
+                        <div class="col-md-6">
+                            <input type="tel" class="form-control" id="phone" placeholder="Phone Number *">
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" id="subject" placeholder="Subject *">
+                        </div>
+                        <div class="col-12">
+                            <textarea class="form-control" id="message" rows="5"
+                                placeholder="Your Message *"></textarea>
+                        </div>
+                    </div>
+                    <button class="btn submit-btn w-100 mt-3" onclick="submitForm()"><i
+                            class="bi bi-send-fill me-2"></i>Send Message</button>
+
+                    <div id="successMessage" class="success-message">
+                        <i class="bi bi-check-circle-fill fs-1 text-success mb-3"></i>
+                        <h3>Message Sent!</h3>
+                        <p>Thank you for contacting us. We'll get back to you shortly.</p>
+                    </div>
+                </div>
+                <div class="map-box">
+                    <h3>Our Location</h3>
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3152.968015595015!2d-122.3956004!3d37.7898003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064e3bb0a2b%3A0x0!2s123%20Tech%20St%2C%20San%20Francisco%2C%20CA%2094105%2C%20USA!5e0!3m2!1sen!2sus!4v1700000000001"
+                        loading="lazy" allowfullscreen="">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-left">
+                <p>Email: <a href="mailto:info@carpo.com">info@carpo.com</a></p>
+                <p>Phone: +1 234 567 890</p>
+            </div>
+
+            <div class="footer-right">
+                <div class="social-icons">
+                    <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function submitForm() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (name && email && subject && message) {
+                const successMsg = document.getElementById('successMessage');
+                successMsg.classList.add('show');
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('phone').value = '';
+                document.getElementById('subject').value = '';
+                document.getElementById('message').value = '';
+
+                setTimeout(() => {
+                    successMsg.classList.remove('show');
+                }, 3000);
+            } else {
+                alert("Please fill in all required fields (*)");
+            }
+        }
+    </script>
+
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+        // cursor.js
+        gsap.registerPlugin(ScrollTrigger);
+
+        const cursor = document.querySelector(".cursor");
+        const cursor2 = document.querySelector(".cursor2");
+
+        // Cursor movement
+        document.addEventListener("mousemove", (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+            gsap.to(cursor2, { x: e.clientX, y: e.clientY, duration: 0.25 });
+        });
+
+        // Cursor hover grow effect
+        document.querySelectorAll("a, button").forEach(el => {
+            el.addEventListener("mouseenter", () => {
+                gsap.to(cursor2, { scale: 1.8, opacity: 0.3 });
+            });
+            el.addEventListener("mouseleave", () => {
+                gsap.to(cursor2, { scale: 1, opacity: 0.5 });
+            });
+        });
+
+        // Counter Animation
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    element.textContent = target + (element.textContent.includes('%') ? '%' : '+');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+        window.addEventListener("load", () => {
+            const letters = document.querySelectorAll("#preloader-text span");
+
+            letters.forEach((letter, i) => {
+                gsap.to(letter, {
+                    opacity: 1,
+                    y: -10,
+                    duration: 0.6,
+                    delay: i * 0.1,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: "power1.inOut"
+                });
+            });
+        });
+
+        // Wheel rotation
+        gsap.to("#knob-preloader", {
+            rotation: 360,
+            duration: 2,
+            repeat: -1,
+            ease: "linear"
+        });
+
+        // Fade out preloader and show main content
+        gsap.to("#preloader", {
+            opacity: 0,
+            duration: 1,
+            delay: 3,
+            onComplete: () => {
+                document.getElementById("preloader").style.display = "none";
+                document.getElementById("main-content").style.display = "block";
+                document.body.style.overflow = "auto";
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Services-Carpo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* google font */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            cursor: none !important;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, black, teal);
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background: lightcyan;
+            padding: 12px 0;
+            box-shadow: 0 2px 8px rgba(0, 128, 128, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        /* MAIN CONTAINER */
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 50px;
+        }
+
+        /* LOGO + TEXT */
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 0px;
+        }
+
+        .logo {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: 0 0 10px teal;
+            margin-left: 0px;
+        }
+
+        .nav-left h2 {
+            font-family: "Poppins", sans-serif;
+            color: teal;
+            font-size: 28px;
+            margin-left: 10px;
+        }
+
+        /* NAV LINKS */
+        .nav-right {
+            display: flex;
+            gap: 60px;
+        }
+
+        .nav-link {
+            font-family: "Poppins", sans-serif;
+            color: teal;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: lightslategray;
+        }
+
+        .cursor,
+        .cursor2 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s ease;
+            z-index: 2000;
+        }
+
+        .cursor {
+            width: 8px;
+            height: 8px;
+            background: white;
+        }
+
+        .cursor2 {
+            width: 40px;
+            height: 40px;
+            border: 2px solid silver;
+            opacity: 0.5;
+            transition: transform 0.15s ease;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: black;
+        }
+
+        #preloader-text {
+            display: flex;
+            gap: 5px;
+            font-size: 36px;
+            font-weight: 900;
+            margin-top: 20px;
+        }
+
+        #preloader-text span {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* Section */
+        .services-section {
+            text-align: center;
+            padding: 90px 20px;
+            color: #fff;
+        }
+
+        .services-section h2 {
+            font-size: 2.8rem;
+            color: #00aDB5;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .services-section p {
+            font-size: 1.1rem;
+            color: #bbb;
+            margin-bottom: 60px;
+        }
+
+        /* Container */
+        .services-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Flip Cards */
+        .flip-card {
+            width: 300px;
+            height: 360px;
+            perspective: 1000px;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s ease;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Front & Back */
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            backface-visibility: hidden;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0);
+        }
+
+        .flip-card-front {
+            background: lightcyan;
+            color: #00aDB5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 0.4s ease;
+        }
+
+        .flip-card-front:hover {
+            box-shadow: 0 0 25px rgb(119, 153, 153);
+        }
+
+        .flip-card-front img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 8px rgba(67, 93, 110, 0.078));
+        }
+
+        .flip-card-front h3 {
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+        }
+
+        .flip-card-back {
+            background: lightcyan;
+            color: teal;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border-top: 2px solid teal;
+        }
+
+        .flip-card-back p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: teal;
+            max-width: 85%;
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .services-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* footer */
+        footer {
+            background-color: lightcyan;
+            color: teal;
+            font-family: Arial, sans-serif;
+            width: 100%;
+            padding: 20px 40px;
+            box-sizing: border-box;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .footer-right a {
+            color: #1da1f2;
+            text-decoration: none;
+        }
+
+        .footer-right a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-left p {
+            line-height: 1.2;
+            margin: 0;
+        }
+
+        .social-icons a {
+            color: teal;
+            margin-left: 15px;
+            font-size: 20px;
+            transition: transform 0.3s, color 0.3s;
+            margin-right: 20px;
+        }
+
+        .social-icons a:nth-child(1):hover {
+            color: #3b5998;
+        }
+
+        .social-icons a:nth-child(2):hover {
+            color: #1da1f2;
+        }
+
+        .social-icons a:nth-child(3):hover {
+            color: #c13584;
+        }
+
+        .social-icons a:nth-child(4):hover {
+            color: #0077b5;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 600px) {
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .social-icons {
+                margin-top: 10px;
+            }
+
+            .social-icons a {
+                margin: 0 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor"></div>
+    <div class="cursor2"></div>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <img id="knob-preloader" src="car_wheel.png" width="200" height="200">
+        <div id="preloader-text">
+            <span>C</span>
+            <span>A</span>
+            <span>R</span>
+            <span>P</span>
+            <span>O</span>
+        </div>
+    </div>
+    <div id="main-content">
+        <!-- Header -->
+
+        <header class="navbar">
+            <div class="nav-container">
+                <div class="nav-left">
+                    <a href="../index.html">
+                        <img src="logo.jpg" class="logo">
+                    </a>
+                    <h2>Carpo</h2>
+                </div>
+
+                <!-- Navbar -->
+                <nav class="nav-right">
+                    <a href="../index.html" class="nav-link">Home</a>
+                    <a href="../carpo_website_about_us/about.html" class="nav-link">About Us</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="../carpo_website_blog/blog.html" class="nav-link">Blog</a>
+                    <a href="../carpo_website_contact/contact.html" class="nav-link">Contact</a>
+                </nav>
+
+            </div>
+        </header>
+
+
+        <section class="services-section">
+            <h2>Our Services</h2>
+            <p>Hover over each card to discover how CARPO ensures safety, trust, and convenience.</p>
+
+            <div class="services-container">
+                <!-- Card 1 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="https://cdn-icons-png.flaticon.com/512/1006/1006555.png" alt="Safety Icon" />
+                            <h3>Safety & Security</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>All users are verified, vehicles tracked in real-time, and every ride monitored for full
+                                assurance and peace of mind.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="https://cdn-icons-png.flaticon.com/512/992/992700.png" alt="Reviews Icon" />
+                            <h3>Reviews & Ratings</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>Transparent feedback from verified riders lets you trust our service and see real
+                                experiences
+                                shared by our community.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="https://cdn-icons-png.flaticon.com/512/854/854929.png" alt="Navigation Icon" />
+                            <h3>Location & Navigation</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>Smart routing and real-time GPS tracking ensure your journey is efficient, accurate, and
+                                always on time.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Footer -->
+        <footer>
+            <div class="footer-container">
+                <div class="footer-left">
+                    <p>Email: <a href="mailto:info@carpo.com">info@carpo.com</a></p>
+                    <p>Phone: +1 234 567 890</p>
+                </div>
+
+                <div class="footer-right">
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+        <script>
+            // cursor.js
+            gsap.registerPlugin(ScrollTrigger);
+
+            const cursor = document.querySelector(".cursor");
+            const cursor2 = document.querySelector(".cursor2");
+
+            // Cursor movement
+            document.addEventListener("mousemove", (e) => {
+                gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+                gsap.to(cursor2, { x: e.clientX, y: e.clientY, duration: 0.25 });
+            });
+
+            // Cursor hover grow effect
+            document.querySelectorAll("a, button").forEach(el => {
+                el.addEventListener("mouseenter", () => {
+                    gsap.to(cursor2, { scale: 1.8, opacity: 0.3 });
+                });
+                el.addEventListener("mouseleave", () => {
+                    gsap.to(cursor2, { scale: 1, opacity: 0.5 });
+                });
+            });
+
+            // Counter Animation
+            function animateCounter(element) {
+                const target = parseInt(element.getAttribute('data-target'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        element.textContent = target + (element.textContent.includes('%') ? '%' : '+');
+                        clearInterval(timer);
+                    } else {
+                        element.textContent = Math.floor(current);
+                    }
+                }, 16);
+            }
+            window.addEventListener("load", () => {
+                const letters = document.querySelectorAll("#preloader-text span");
+
+                letters.forEach((letter, i) => {
+                    gsap.to(letter, {
+                        opacity: 1,
+                        y: -10,
+                        duration: 0.6,
+                        delay: i * 0.1,
+                        repeat: -1,
+                        yoyo: true,
+                        ease: "power1.inOut"
+                    });
+                });
+            });
+
+            // Wheel rotation
+            gsap.to("#knob-preloader", {
+                rotation: 360,
+                duration: 2,
+                repeat: -1,
+                ease: "linear"
+            });
+
+            // Fade out preloader & show main content
+            gsap.to("#preloader", {
+                opacity: 0,
+                duration: 1,
+                delay: 3,
+                onComplete: () => {
+                    document.getElementById("preloader").style.display = "none";
+                    document.getElementById("main-content").style.display = "block";
+                    document.body.style.overflow = "auto";
+                }
+            });
+        </script>
+</body>
+
+</html>
